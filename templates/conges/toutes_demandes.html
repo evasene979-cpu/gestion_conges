@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Toutes les demandes{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Toutes les demandes de congé</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Employé</th>
+                    <th>Type</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Nb jours</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for demande in demandes %}
+                <tr>
+                    <td>{{ demande.employe }}</td>
+                    <td>{{ demande.get_type_conge_display }}</td>
+                    <td>{{ demande.date_debut }}</td>
+                    <td>{{ demande.date_fin }}</td>
+                    <td>{{ demande.nombre_jours }}</td>
+                    <td>
+                        {% if demande.statut == 'en_attente' %}
+                            <span class="badge bg-warning">En attente</span>
+                        {% elif demande.statut == 'approuve' %}
+                            <span class="badge bg-success">Approuvé</span>
+                        {% else %}
+                            <span class="badge bg-danger">Rejeté</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'detail_demande' demande.pk %}" class="btn btn-sm btn-info">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        {% if demande.statut == 'en_attente' %}
+                        <a href="{% url 'valider_demande' demande.pk %}" class="btn btn-sm btn-success">
+                            <i class="bi bi-check"></i>
+                        </a>
+                        <a href="{% url 'rejeter_demande' demande.pk %}" class="btn btn-sm btn-danger">
+                            <i class="bi bi-x"></i>
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">Aucune demande.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if is_paginated %}
+        <nav>
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Précédent</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Suivant</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

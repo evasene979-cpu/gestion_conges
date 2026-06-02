@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<style>
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+    }
+</style>
+<h2 class="mb-4">Bienvenue, {{ user.get_full_name }} 👋</h2>
+
+<div class="row">
+    {% if user.groups.all.0.name == 'Employé' or user.is_superuser %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow border-primary">
+            <div class="card-body text-center">
+                <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                <h5 class="mt-2">Mes demandes</h5>
+                <p class="text-muted">Voir et gérer vos demandes de congé</p>
+                <a href="{% url 'mes_demandes' %}" class="btn btn-primary">Accéder</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card shadow border-success">
+            <div class="card-body text-center">
+                <i class="bi bi-plus-circle fs-1 text-success"></i>
+                <h5 class="mt-2">Nouvelle demande</h5>
+                <p class="text-muted">Soumettre une nouvelle demande de congé</p>
+                <a href="{% url 'nouvelle_demande' %}" class="btn btn-success">Créer</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.groups.all.0.name == 'RH' or user.is_superuser %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow border-warning">
+            <div class="card-body text-center">
+                <i class="bi bi-list-check fs-1 text-warning"></i>
+                <h5 class="mt-2">Toutes les demandes</h5>
+                <p class="text-muted">Valider ou rejeter les demandes</p>
+                <a href="{% url 'toutes_demandes' %}" class="btn btn-warning">Gérer</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.groups.all.0.name == 'Manager' or user.is_superuser %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow border-info">
+            <div class="card-body text-center">
+                <i class="bi bi-people fs-1 text-info"></i>
+                <h5 class="mt-2">Mon équipe</h5>
+                <p class="text-muted">Voir les congés de votre équipe</p>
+                <a href="{% url 'equipe' %}" class="btn btn-info">Voir</a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="col-md-4 mb-3">
+        <div class="card shadow border-secondary">
+            <div class="card-body text-center">
+                <i class="bi bi-person fs-1 text-secondary"></i>
+                <h5 class="mt-2">Mon profil</h5>
+                <p class="text-muted">Modifier vos informations personnelles</p>
+                <a href="{% url 'profil' %}" class="btn btn-secondary">Modifier</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

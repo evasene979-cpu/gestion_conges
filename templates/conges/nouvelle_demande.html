@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Nouvelle demande{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4><i class="bi bi-plus-circle"></i> Nouvelle demande de congé</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Type de congé</label>
+                        {{ form.type_conge }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date de début</label>
+                        {{ form.date_debut }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Date de fin</label>
+                        {{ form.date_fin }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Motif</label>
+                        {{ form.motif }}
+                    </div>
+                    {% if form.errors %}
+                        <div class="alert alert-danger">Veuillez corriger les erreurs.</div>
+                    {% endif %}
+                    <button type="submit" class="btn btn-success">Envoyer la demande</button>
+                    <a href="{% url 'mes_demandes' %}" class="btn btn-secondary ms-2">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

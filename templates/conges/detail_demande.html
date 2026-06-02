@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Détail demande{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4><i class="bi bi-file-earmark-text"></i> Détail de la demande</h4>
+            </div>
+            <div class="card-body p-4">
+                <table class="table">
+                    <tr><th>Employé</th><td>{{ demande.employe }}</td></tr>
+                    <tr><th>Type</th><td>{{ demande.get_type_conge_display }}</td></tr>
+                    <tr><th>Date début</th><td>{{ demande.date_debut }}</td></tr>
+                    <tr><th>Date fin</th><td>{{ demande.date_fin }}</td></tr>
+                    <tr><th>Nombre de jours</th><td>{{ demande.nombre_jours }}</td></tr>
+                    <tr><th>Motif</th><td>{{ demande.motif }}</td></tr>
+                    <tr>
+                        <th>Statut</th>
+                        <td>
+                            {% if demande.statut == 'en_attente' %}
+                                <span class="badge bg-warning">En attente</span>
+                            {% elif demande.statut == 'approuve' %}
+                                <span class="badge bg-success">Approuvé</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rejeté</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% if demande.commentaire_rh %}
+                    <tr><th>Commentaire RH</th><td>{{ demande.commentaire_rh }}</td></tr>
+                    {% endif %}
+                    {% if demande.traite_par %}
+                    <tr><th>Traité par</th><td>{{ demande.traite_par.get_full_name }}</td></tr>
+                    {% endif %}
+                </table>
+                <a href="{% url 'mes_demandes' %}" class="btn btn-secondary">Retour</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
